@@ -91,7 +91,7 @@
   "vpc_services": [
     {
       "binding": "UMAXICA_APPS_EDGE_CF_WORKERS_VPC",
-      "service_id": "01a06fd0-89b7-7613-9e1d-f7d07c693273"
+      "service_id": "01a1e6a4-4937-7c30-a781-69757459c006"
     }
   ],
 
@@ -169,7 +169,7 @@
       "vpc_services": [
         {
           "binding": "UMAXICA_APPS_EDGE_CF_WORKERS_VPC",
-          "service_id": "01a06fd0-89b7-7613-9e1d-f7d07c693273",
+          "service_id": "01a1e6a4-4937-7c30-a781-69757459c006",
           "remote": true
         }
       ],
@@ -204,7 +204,7 @@
       "vpc_services": [
         {
           "binding": "UMAXICA_APPS_EDGE_CF_WORKERS_VPC",
-          "service_id": "01a06fd0-89b7-7613-9e1d-f7d07c693273",
+          "service_id": "01a1e6a4-4937-7c30-a781-69757459c006",
           "remote": true
         }
       ],
