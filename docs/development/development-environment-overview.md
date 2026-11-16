@@ -5,14 +5,14 @@ Edge has no development container and no Podman Compose setup. Both were removed
 
 ## Toolchain
 
-mise installs Node.js and pnpm from `mise.toml` ([ADR 030](../../adr/030-use-mise.md)); no
-other version manager and no pnpm self-download are used. `package.json` keeps
-`packageManager` for CI and `engines.node` for `engine-strict`, both matching `mise.toml`.
+Vite+ (`vp env`, the global CLI) installs Node.js and pnpm
+([ADR 031](../../adr/031-use-vite-plus-for-node-and-pnpm.md)). It reads the versions from
+`package.json` — `engines.node` and `packageManager` — which CI reads too; there is no `mise.toml`
+and no pnpm self-download.
 Shell environment variables come from direnv (`.envrc`, [ADR 029](../../adr/029-use-direnv.md)).
 Use `pnpm` directly; npm, npx, yarn and Bun are not used.
 
 ```bash
-mise install
 pnpm install
 pnpm run check
 ```
