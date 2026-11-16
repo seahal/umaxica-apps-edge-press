@@ -6,7 +6,7 @@
   "compatibility_date": "2026-10-06",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "version_metadata": {
-    "binding": "REVISION",
+    "binding": "REVISION"
   },
   // TanStack Start's server entry, wrapped by `src/request-handler.ts`.
   "main": "./src/server.ts",
@@ -32,20 +32,20 @@
     // them belongs in a log line or a span.
     "redact_query_string": true,
     "issues": {
-      "enabled": true,
+      "enabled": true
     },
     "logs": {
       "enabled": true,
       "head_sampling_rate": 0.1,
       "persist": true,
-      "invocation_logs": false,
+      "invocation_logs": false
     },
     // Sample logs at 10% and traces at 2% to reduce telemetry volume.
     "traces": {
       "enabled": true,
       "head_sampling_rate": 0.02,
-      "persist": true,
-    },
+      "persist": true
+    }
   },
   // Workers Cache is INTENTIONALLY DISABLED, and spelled `false` rather than
   // removed: it will come back, but only after its contract with the CSP nonce,
@@ -54,11 +54,11 @@
   // freshness has been designed. tools/check-workers.mjs fails on anything but
   // an explicit `false`; see docs/caching-and-isr.md.
   "cache": {
-    "enabled": false,
+    "enabled": false
   },
   "upload_source_maps": true,
   "placement": {
-    "mode": "smart",
+    "mode": "smart"
   },
   // The top level IS production; there is no `env.production`.
   // Deploy scripts blank CLOUDFLARE_ENV so a no-`--env` deploy stays production, and the
@@ -67,7 +67,7 @@
     "EDGE_ENV": "production",
     "NODE_ENV": "production",
     "BRAND_NAME": "UMAXICA",
-    "RAILS_STAFF_BASE_ORIGIN": "https://www.umaxica.org",
+    "RAILS_STAFF_BASE_ORIGIN": "https://www.umaxica.org"
   },
 
   // BOOTSTRAP: production points at the DEVELOPMENT VPC Service, on purpose.
@@ -91,8 +91,8 @@
   "vpc_services": [
     {
       "binding": "UMAXICA_APPS_EDGE_CF_WORKERS_VPC",
-      "service_id": "01a06fd0-89b7-7613-9e1d-f7d07c693273",
-    },
+      "service_id": "01a06fd0-89b7-7613-9e1d-f7d07c693273"
+    }
   ],
 
   "env": {
@@ -122,10 +122,10 @@
         "EDGE_ENV": "local",
         "NODE_ENV": "development",
         "BRAND_NAME": "UMAXICA",
-        "RAILS_STAFF_BASE_ORIGIN": "https://www.umaxica.org",
+        "RAILS_STAFF_BASE_ORIGIN": "https://www.umaxica.org"
       },
       "version_metadata": {
-        "binding": "REVISION",
+        "binding": "REVISION"
       },
       "ratelimits": [
         {
@@ -133,17 +133,17 @@
           "namespace_id": "5540800",
           "simple": {
             "limit": 2000,
-            "period": 60,
-          },
-        },
-      ],
+            "period": 60
+          }
+        }
+      ]
     },
     "development": {
       "vars": {
         "EDGE_ENV": "development",
         "NODE_ENV": "development",
         "BRAND_NAME": "UMAXICA",
-        "RAILS_STAFF_BASE_ORIGIN": "https://www.umaxica.org",
+        "RAILS_STAFF_BASE_ORIGIN": "https://www.umaxica.org"
       },
       // The ordinary development loop reaches Rails over the real binding.
       //
@@ -170,11 +170,11 @@
         {
           "binding": "UMAXICA_APPS_EDGE_CF_WORKERS_VPC",
           "service_id": "01a06fd0-89b7-7613-9e1d-f7d07c693273",
-          "remote": true,
-        },
+          "remote": true
+        }
       ],
       "version_metadata": {
-        "binding": "REVISION",
+        "binding": "REVISION"
       },
       "ratelimits": [
         {
@@ -182,10 +182,10 @@
           "namespace_id": "2540800",
           "simple": {
             "limit": 2000,
-            "period": 60,
-          },
-        },
-      ],
+            "period": 60
+          }
+        }
+      ]
     },
     // `vpc` runs this Worker locally with the VPC binding proxied to the real development VPC
     // Service (`remote: true`, so it needs `wrangler login`). Never deployed, and kept out of
@@ -196,17 +196,17 @@
         "EDGE_ENV": "vpc",
         "NODE_ENV": "development",
         "BRAND_NAME": "UMAXICA",
-        "RAILS_STAFF_BASE_ORIGIN": "https://www.umaxica.org",
+        "RAILS_STAFF_BASE_ORIGIN": "https://www.umaxica.org"
       },
       "version_metadata": {
-        "binding": "REVISION",
+        "binding": "REVISION"
       },
       "vpc_services": [
         {
           "binding": "UMAXICA_APPS_EDGE_CF_WORKERS_VPC",
           "service_id": "01a06fd0-89b7-7613-9e1d-f7d07c693273",
-          "remote": true,
-        },
+          "remote": true
+        }
       ],
       "ratelimits": [
         {
@@ -214,10 +214,10 @@
           "namespace_id": "4540800",
           "simple": {
             "limit": 2000,
-            "period": 60,
-          },
-        },
-      ],
+            "period": 60
+          }
+        }
+      ]
     },
     // `test` is never deployed — it only resolves test-tier config for
     // `wrangler dev --env test`. Only non-inheritable keys are repeated here.
@@ -226,10 +226,10 @@
         "EDGE_ENV": "test",
         "NODE_ENV": "test",
         "BRAND_NAME": "UMAXICA",
-        "RAILS_STAFF_BASE_ORIGIN": "https://www.umaxica.org",
+        "RAILS_STAFF_BASE_ORIGIN": "https://www.umaxica.org"
       },
       "version_metadata": {
-        "binding": "REVISION",
+        "binding": "REVISION"
       },
       "ratelimits": [
         {
@@ -237,11 +237,11 @@
           "namespace_id": "3540800",
           "simple": {
             "limit": 2000,
-            "period": 60,
-          },
-        },
-      ],
-    },
+            "period": 60
+          }
+        }
+      ]
+    }
   },
   "ratelimits": [
     {
@@ -249,8 +249,8 @@
       "namespace_id": "540800",
       "simple": {
         "limit": 2000,
-        "period": 60,
-      },
-    },
-  ],
+        "period": 60
+      }
+    }
+  ]
 }

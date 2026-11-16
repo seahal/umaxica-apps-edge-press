@@ -1,10 +1,10 @@
-import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { join } from "node:path";
+import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
 
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from 'vitest';
 
-const repoRoot = join(import.meta.dirname, "..");
+const repoRoot = join(import.meta.dirname, '..');
 
 /**
  * `pnpm run check:architecture` is a gate that can pass for two very different
@@ -50,13 +50,13 @@ const MINIMUM_MODULES = 15;
 /** The same target list `check:architecture` passes, expanded here rather than
  *  by a shell so this runs without `shell: true`. */
 function cruiseTargets(): string[] {
-  const apiDirs = ["app", "com", "org"].flatMap((tld) =>
+  const apiDirs = ['app', 'com', 'org'].flatMap((tld) =>
     readdirSync(join(repoRoot, tld), { withFileTypes: true })
       .filter((entry) => entry.isDirectory())
       .map((entry) => `${tld}/${entry.name}/api`)
       .filter((dir) => existsSync(join(repoRoot, dir))),
   );
-  return ["tools", ...apiDirs];
+  return ['tools', ...apiDirs];
 }
 
 function cruise(): CruiseOutput {
@@ -65,7 +65,7 @@ function cruise(): CruiseOutput {
   // the shell when Node is not allowed to spawn child processes.
   const outputFile = process.env.EDGE_DEPCRUISE_OUTPUT_FILE;
   if (outputFile) {
-    return JSON.parse(readFileSync(outputFile, "utf8")) as CruiseOutput;
+    return JSON.parse(readFileSync(outputFile, 'utf8')) as CruiseOutput;
   }
 
   // The binary directly, NOT `pnpm exec`: pnpm writes its own notices (a
@@ -73,21 +73,21 @@ function cruise(): CruiseOutput {
   // with a line no JSON parser accepts and fails this suite for a reason that
   // has nothing to do with the dependency graph.
   const stdout = execFileSync(
-    join(repoRoot, "node_modules/.bin/depcruise"),
-    ["--config", ".dependency-cruiser.jsonc", "--output-type", "json", ...cruiseTargets()],
-    { cwd: repoRoot, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 },
+    join(repoRoot, 'node_modules/.bin/depcruise'),
+    ['--config', '.dependency-cruiser.jsonc', '--output-type', 'json', ...cruiseTargets()],
+    { cwd: repoRoot, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 },
   );
   return JSON.parse(stdout) as CruiseOutput;
 }
 
-describe("dependency-cruiser actually reads the code it gates", () => {
+describe('dependency-cruiser actually reads the code it gates', () => {
   const summary = cruise().summary;
 
-  it("cruises the whole JavaScript surface, not an empty graph", () => {
+  it('cruises the whole JavaScript surface, not an empty graph', () => {
     expect(summary.totalCruised).toBeGreaterThanOrEqual(MINIMUM_MODULES);
   });
 
-  it("resolves dependencies rather than parsing files in isolation", () => {
+  it('resolves dependencies rather than parsing files in isolation', () => {
     expect(summary.totalDependenciesCruised).toBeGreaterThan(summary.totalCruised);
   });
 });
