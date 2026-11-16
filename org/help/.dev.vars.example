@@ -4,4 +4,4 @@
 #
 # It is empty because this unit needs no local secret today. The two flags that
 # select the direct Rails transport are shell environment, not secrets: see
-# `.env.example`.
+# the repository `.envrc`.

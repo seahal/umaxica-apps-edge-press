@@ -1,53 +1,36 @@
 # Edge development environment overview
 
-The Edge development environment is a rootless Podman workspace. The container is an
-independent security principal: it never receives the host HOME, private keys, CLI
-credential stores, or Podman/Docker sockets.
+Edge has no development container and no Podman Compose setup. Both were removed on
+2026-11-16. Work runs directly on the developer's machine.
 
-It borrows one thing from the host, and only to reach GitHub: `GH_TOKEN` (for the `gh`
-API) as standard, plus — only if the developer opts in through the optional
-`compose.override.yaml` — an ssh-agent socket for Git over SSH and a read-only
-`known_hosts`. No key material crosses any of them — see
-[Git and GitHub access](git-and-github-access.md).
+## Toolchain
 
-`compose.yaml` plus `compose.workspace.yaml` are a complete standard environment: a
-fresh clone starts with no
-local file created.
-
-## Startup
-
-Start the environment with `scripts/dev-start`; it also takes the optional Rails and Tunnel
-flags:
+mise installs Node.js and pnpm from `mise.toml` ([ADR 030](../../adr/030-use-mise.md)); no
+other version manager and no pnpm self-download are used. `package.json` keeps
+`packageManager` for CI and `engines.node` for `engine-strict`, both matching `mise.toml`.
+Shell environment variables come from direnv (`.envrc`, [ADR 029](../../adr/029-use-direnv.md)).
+Use `pnpm` directly; npm, npx, yarn and Bun are not used.
 
 ```bash
-scripts/dev-start
-scripts/dev-start --rails
-scripts/dev-start --tunnel
-scripts/dev-start --rails --tunnel
+mise install
+pnpm install
+pnpm run check
 ```
 
-The Tunnel modes require `CLOUDFLARED_TOKEN` in the gitignored root `.env`. It is a scoped
-connector token for the Edge-specific Tunnel, not an API token, and must not match Global's token.
-`--rails` joins an
-existing rootless Podman network named by `EDGE_RAILS_NETWORK`; it never creates or
-guesses one. `--tunnel` starts the Edge connector, which is defined in `compose.yaml`.
-Credentials are obtained inside the running container through browser logins — see
-[Credential and secret management](credential-and-secret-management.md).
+Each deployment unit starts on its own with `pnpm --dir <unit> run dev`.
 
-Enter the interactive service with:
+## What has no replacement yet
 
-```bash
-podman compose -f compose.yaml -f compose.workspace.yaml exec core bash -l
-```
+- **Cloudflare Tunnel connector.** It ran as a Compose service. No supported way to run
+  the Edge-owned connector is defined now; the former setup is described in
+  [cloudflare-tunnel-development.md](../operations/cloudflare-tunnel-development.md).
+- **Local Rails transport.** The direct transport to a local Rails is still selected by
+  `EDGE_LOCAL_RAILS_ENABLED` together with `EDGE_LOCAL_NODE_RUNTIME`. Nothing exports
+  `EDGE_LOCAL_RAILS_ENABLED` for you any more; export it in your shell when a local Rails
+  is reachable.
 
-Node.js is pinned to 24.21.0 and pnpm to 12.11.2, both declared in
-`package.json#devEngines` and matched by `Containerfile`. pnpm is installed from the
-standalone script, not Corepack, which the image removes outright. Use `pnpm` directly in
-scripts and documented commands; the `pn`/`pnpx`/`pnx` short commands that pnpm 11 installs
-alongside it are on `PATH` too. Bun is not part of the environment.
-
-The runtime/network architecture is documented in
-[cloudflare-development-network.md](cloudflare-development-network.md). Security and
-credential rules are in [container-security-policy.md](container-security-policy.md) and
-[credential-and-secret-management.md](credential-and-secret-management.md); logging
-Wrangler in is [wrangler-authentication.md](wrangler-authentication.md).
+Credentials are covered in
+[credential-and-secret-management.md](credential-and-secret-management.md), GitHub access
+in [git-and-github-access.md](git-and-github-access.md), and Wrangler login in
+[wrangler-authentication.md](wrangler-authentication.md). The runtime and network
+architecture is in [cloudflare-development-network.md](cloudflare-development-network.md).

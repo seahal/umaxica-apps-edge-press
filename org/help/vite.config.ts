@@ -1,4 +1,4 @@
-import { defineConfig, lazyPlugins } from 'vite-plus';
+import { defineConfig, lazyPlugins } from "vite-plus";
 
 /*
  * Vite+ `vp build` invokes Vite as the production build tool for this Press cell.
@@ -37,12 +37,12 @@ import { defineConfig, lazyPlugins } from 'vite-plus';
  * to `not-configured`.
  *
  * **The forwarding happens only while SERVING, never while building.**
- * `compose.yaml` exports `EDGE_LOCAL_RAILS_ENABLED` container-wide, so without
- * the guard a `pnpm run build` inside the development container would bake both
+ * A shell that exports `EDGE_LOCAL_RAILS_ENABLED` keeps it for every command, so
+ * without the guard a `pnpm run build` in that shell would bake both
  * flags into `dist/server/wrangler.json`, and a deployed production Worker would
  * take the direct transport to a `.localhost` origin instead of the VPC binding.
  */
-const LOCAL_RAILS_FLAGS = ['EDGE_LOCAL_NODE_RUNTIME', 'EDGE_LOCAL_RAILS_ENABLED'] as const;
+const LOCAL_RAILS_FLAGS = ["EDGE_LOCAL_NODE_RUNTIME", "EDGE_LOCAL_RAILS_ENABLED"] as const;
 
 // Mutated in place rather than returned as a new object: the plugin MERGES what
 // the customizer returns into the config it passed in, so `{ ...config }` comes
@@ -68,14 +68,14 @@ function forwardLocalRailsFlags(config: { vars?: Record<string, unknown> }): voi
  * opts back in; everything else, including CI, stays credential-free.
  * See adr/006-development-workers-vpc-transport.md.
  */
-const wantsRemoteBindings = process.env['CLOUDFLARE_ENV'] === 'vpc';
+const wantsRemoteBindings = process.env["CLOUDFLARE_ENV"] === "vpc";
 
 /*
  * Region (jp/us) is a build-time input, never a path segment. It selects the
  * canonical origin in `src/lib/canonical.ts`, and it is replaced with a literal
  * here so one build serves one region. Anything but `us` is `jp`.
  */
-const publicRegion = process.env['PUBLIC_REGION'] === 'us' ? 'us' : 'jp';
+const publicRegion = process.env["PUBLIC_REGION"] === "us" ? "us" : "jp";
 
 export default defineConfig(({ command }) => ({
   // Source maps for the WORKER build only. `wrangler.jsonc` sets
@@ -84,11 +84,11 @@ export default defineConfig(({ command }) => ({
   // root instead would also emit maps into `dist/client`, where they would be
   // served as public static assets.
   environments: { ssr: { build: { sourcemap: true } } },
-  define: { 'import.meta.env.PUBLIC_REGION': JSON.stringify(publicRegion) },
+  define: { "import.meta.env.PUBLIC_REGION": JSON.stringify(publicRegion) },
   // The Cloudflare Tunnel forwards the browser's Host unchanged, so `vp dev`
   // sees the public hostname and refuses it: Vite allowlists Hosts to block DNS
   // rebinding. Only this unit's own tunnel hostnames are listed — never `true`.
-  server: { allowedHosts: ['help-jp.umaxica.org', 'help-us.umaxica.org'] },
+  server: { allowedHosts: ["help-jp.umaxica.org", "help-us.umaxica.org"] },
   plugins:
     lazyPlugins(async () => {
       const [
@@ -98,26 +98,26 @@ export default defineConfig(({ command }) => ({
         { tanstackStart },
         { default: viteReact },
       ] = await Promise.all([
-        import('@cloudflare/vite-plugin'),
-        import('@inlang/paraglide-js'),
-        import('@tailwindcss/vite'),
-        import('@tanstack/react-start/plugin/vite'),
-        import('@vitejs/plugin-react'),
+        import("@cloudflare/vite-plugin"),
+        import("@inlang/paraglide-js"),
+        import("@tailwindcss/vite"),
+        import("@tanstack/react-start/plugin/vite"),
+        import("@vitejs/plugin-react"),
       ]);
       return [
         paraglideVitePlugin({
-          project: './project.inlang',
-          outdir: './src/paraglide',
-          strategy: ['custom-edge-locale', 'baseLocale'],
-          outputStructure: 'locale-modules',
-          isServer: 'import.meta.env.SSR',
+          project: "./project.inlang",
+          outdir: "./src/paraglide",
+          strategy: ["custom-edge-locale", "baseLocale"],
+          outputStructure: "locale-modules",
+          isServer: "import.meta.env.SSR",
         }),
         tailwindcss(),
         cloudflare({
           inspectorPort: 9308,
-          viteEnvironment: { name: 'ssr' },
+          viteEnvironment: { name: "ssr" },
           remoteBindings: wantsRemoteBindings,
-          ...(command === 'serve' ? { config: forwardLocalRailsFlags } : {}),
+          ...(command === "serve" ? { config: forwardLocalRailsFlags } : {}),
         }),
         tanstackStart(),
         viteReact(),
