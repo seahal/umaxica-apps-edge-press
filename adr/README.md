@@ -21,6 +21,7 @@ This directory contains decisions relevant to the twelve Press Workers and their
 - [ADR 025](025-csp-report-ownership.md) — CSP report ownership
 - [ADR 026](026-tanstack-start-stable-caret-range.md) — TanStack Start version range
 - [ADR 028](028-remove-development-container-and-compose.md) — development container and Podman Compose removed; Tunnel connector replacement undecided
+- [ADR 032](032-tunnel-only-compose.md) — Tunnel connector runs from a tunnel-only `compose.yaml`
 - [ADR 029](029-use-direnv.md) — development environment loaded with direnv from `.envrc`
 - [ADR 030](030-use-mise.md) — runtime versions pinned and installed with mise
 

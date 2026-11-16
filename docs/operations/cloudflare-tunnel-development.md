@@ -1,13 +1,40 @@
-# Press development Tunnel
+# Cloudflare Tunnel development
 
-> **2026-11-16 — development container and Podman Compose removed.** Every reference below to
-> `compose.yaml`, `core`, `scripts/dev-start`, Podman networks or the containerised connector
-> describes the removed setup. No replacement way to run the Edge-owned Tunnel connector is defined yet.
+This repository owns one Cloudflare Tunnel and its connector ([ADR 014](../../adr/014-edge-owned-development-tunnel.md)).
+The connector is the only service in `compose.yaml` ([ADR 032](../../adr/032-tunnel-only-compose.md));
+the workers run on the host with `vp dev`.
 
-This repository owns the local Cloudflare Tunnel connector in `compose.yaml`. It is opt-in: `scripts/dev-start` starts the workspace container, and `scripts/dev-start --tunnel` also starts the connector. The connector joins the repository's `edge-tunnel` network and routes browser traffic to the running Press development service.
+## Start and stop
 
-The local connector is separate from the outbound Workers VPC path to Rails. It does not supply a Workers VPC binding, and it does not change any production route. `vp dev` and the VPC tiers select their runtime and Rails transport from the unit's own Wrangler/Vite configuration.
+1. Put this repository's tunnel token in the git-ignored `.envrc.credential` as
+   `export CLOUDFLARED_TOKEN=...`, then run `direnv allow`. Never reuse another repository's
+   token, and never print or commit the value.
+2. Start the workers you need with `vp dev` (each package's `dev` script).
+3. Start the connector:
 
-The token is read from the local, ignored `.env` file as `CLOUDFLARED_TOKEN`. Do not place its value in tracked files, command output, or evidence. Compose uses one token variable and has no fallback chain. The connector is not started by a bare `podman compose up`; it is started only when explicitly named.
+   ```bash
+   podman compose --profile tunnel up -d cloudflare-tunnel
+   ```
 
-Useful local checks are `scripts/check-tunnel`, `scripts/check-local`, and `scripts/check-rails`. They validate distinct paths and do not alter Cloudflare configuration. For the Worker-to-Rails network, see [Cloudflare development network](../development/cloudflare-development-network.md).
+4. Stop it when you no longer need public access:
+
+   ```bash
+   podman compose --profile tunnel stop cloudflare-tunnel
+   ```
+
+A bare `podman compose up` starts nothing. A missing or wrong token makes the connector exit after
+three restarts; it never joins another repository's tunnel.
+
+## Routing
+
+The tunnel's ingress is managed remotely in Cloudflare. Each public hostname points at
+`http://edge-press:<port>`; inside the connector, `edge-press` resolves to the host's `127.0.0.1`
+through pasta. Worker ports: app 5403/5406/5407/5408, com 5103/5106/5107/5108, org 5303/5306/5307/5308. Cloudflare passes the public hostname as the Host header, which
+each worker's Vite `server.allowedHosts` accepts.
+
+Every public hostname must require Cloudflare Access, with no bypass path. Ingress, DNS and Access
+policies are external state; changing them needs owner action in Cloudflare, not a change here.
+
+`scripts/check-tunnel` and `scripts/check-local` check distinct paths and do
+not change Cloudflare configuration. For the Worker-to-Rails network, see
+[Cloudflare development network](../development/cloudflare-development-network.md).
