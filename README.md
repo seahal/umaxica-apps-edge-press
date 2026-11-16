@@ -41,7 +41,7 @@ Start one unit on the host:
 pnpm --dir app/docs run dev
 ```
 
-The rootless Podman environment is optional. `scripts/dev-start` starts the shared workspace container; `scripts/dev-start --tunnel` also starts the repository's Cloudflare Tunnel connector. The `app` Compose profile runs one container per unit. Do not put credentials in tracked configuration; the tunnel token is read from the local, ignored `.env` file.
+There is no development container or Compose setup; units run directly on your machine. See [the development environment overview](docs/development/development-environment-overview.md). Do not put credentials in tracked configuration.
 
 ## Checks
 

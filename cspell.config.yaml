@@ -10,7 +10,7 @@
 # a name — a brand, a product, a library, a protocol, an identifier this
 # codebase coined — add it to .cspell/project-words.txt under the right heading.
 # `cspell:disable` comments are not a substitute for either.
-version: '0.2'
+version: "0.2"
 
 # en-GB is here because the prose in this repository already uses it
 # consistently — "behaviour", "artefacts", "initialisation", "normalises",
@@ -28,7 +28,7 @@ useGitignore: true
 ignorePaths:
   # The repository's own object database. `check:spelling` passes `--dot` so the
   # dot-directories that DO hold reviewed prose are covered — .github/,
-  # .devcontainer/, .vscode/, .cspell/ — and .git/ is the one that must not be:
+  # .vscode/, .cspell/ — and .git/ is the one that must not be:
   # git does not gitignore itself, so without this line CSpell decompresses
   # every loose object and reports the base64 inside it. It is not a suppression
   # of anything anyone wrote.
@@ -36,14 +36,14 @@ ignorePaths:
   # Tracked, but not prose anyone wrote: a lockfile is a machine-generated index
   # of registry tarball hashes.
   - pnpm-lock.yaml
-  - '**/*.tsbuildinfo'
+  - "**/*.tsbuildinfo"
   # Tracked binary and vendored assets.
-  - '**/*.{png,jpg,jpeg,gif,webp,avif,ico,woff,woff2,svg}'
+  - "**/*.{png,jpg,jpeg,gif,webp,avif,ico,woff,woff2,svg}"
   # Scratch and report files that are not part of the product.
-  - '**/test-results/**'
-  - '**/playwright-report/**'
+  - "**/test-results/**"
+  - "**/playwright-report/**"
   - tmp/**
-  - '**/*.log'
+  - "**/*.log"
 
 dictionaryDefinitions:
   - name: project-words

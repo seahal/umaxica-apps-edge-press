@@ -16,4 +16,4 @@ Research against your own data and accounts. Stop when impact is confirmed and r
 
 ## Existing safeguards
 
-Each unit owns its response-header policy, request logger, rate-limit binding, and Wrangler config. Browser cookie access is limited by [the cookie guidance](docs/development/browser-cookie-access.md). Secret and container handling is documented in [credential management](docs/development/credential-and-secret-management.md) and [container security](docs/development/container-security-policy.md). CI runs dependency audit and secret scanning.
+Each unit owns its response-header policy, request logger, rate-limit binding, and Wrangler config. Browser cookie access is limited by [the cookie guidance](docs/development/browser-cookie-access.md). Secret handling is documented in [credential management](docs/development/credential-and-secret-management.md). CI runs dependency audit and secret scanning.

@@ -1,5 +1,7 @@
 # Plan 006: A development transport over the Workers VPC binding
 
+> **2026-11-16:** Edge no longer has a development container or Podman Compose setup ([ADR 028](028-remove-development-container-and-compose.md)). Statements below about `compose.yaml`, `core`, `scripts/dev-start` or Podman networks are history.
+
 ## Status: Implemented and verified end to end
 
 > Scope after the split: Press retains the VPC binding across its twelve public
