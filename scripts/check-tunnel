@@ -17,7 +17,8 @@ fi
 
 if ! cloudflared access token --app "${EDGE_TUNNEL_RAILS_URL}" >/dev/null 2>&1; then
   echo 'No valid Access token in this container. Opening the browser login flow...' >&2
-  cloudflared access login "${EDGE_TUNNEL_RAILS_URL}"
+  # Login caches the JWT for access curl and also prints it to stdout.
+  cloudflared access login "${EDGE_TUNNEL_RAILS_URL}" >/dev/null
 fi
 
 cloudflared access curl --fail --silent --show-error --max-time 20 --output /dev/null \

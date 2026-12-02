@@ -80,7 +80,23 @@ export default defineConfig(({ command }) => ({
   // The Cloudflare Tunnel forwards the browser's Host unchanged, so `vp dev`
   // sees the public hostname and refuses it: Vite allowlists Hosts to block DNS
   // rebinding. Only this unit's own tunnel hostnames are listed — never `true`.
-  server: { allowedHosts: ['info.umaxica.org'] },
+  server: {
+    allowedHosts: ['info.umaxica.org'],
+    fs: {
+      // Setting deny replaces Vite's defaults. Keep them alongside our local credential patterns.
+      deny: [
+        '.env',
+        '.env.*',
+        '*.{crt,pem,key,p12,pfx,cer,der}',
+        '.npmrc',
+        '.yarnrc.yml',
+        '**/.git/**',
+        '.dev.vars',
+        '.dev.vars.*',
+        '.envrc.*',
+      ],
+    },
+  },
   plugins:
     lazyPlugins(async () => {
       const [
