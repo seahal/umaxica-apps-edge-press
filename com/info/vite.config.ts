@@ -37,8 +37,8 @@ import { defineConfig, lazyPlugins } from 'vite-plus';
  * to `not-configured`.
  *
  * **The forwarding happens only while SERVING, never while building.**
- * `compose.yaml` exports `EDGE_LOCAL_RAILS_ENABLED` container-wide, so without
- * the guard a `pnpm run build` inside the development container would bake both
+ * A shell that exports `EDGE_LOCAL_RAILS_ENABLED` keeps it for every command, so
+ * without the guard a `pnpm run build` in that shell would bake both
  * flags into `dist/server/wrangler.json`, and a deployed production Worker would
  * take the direct transport to a `.localhost` origin instead of the VPC binding.
  */
@@ -80,7 +80,23 @@ export default defineConfig(({ command }) => ({
   // The Cloudflare Tunnel forwards the browser's Host unchanged, so `vp dev`
   // sees the public hostname and refuses it: Vite allowlists Hosts to block DNS
   // rebinding. Only this unit's own tunnel hostnames are listed — never `true`.
-  server: { allowedHosts: ['info.umaxica.com'] },
+  server: {
+    allowedHosts: ['info.umaxica.com'],
+    fs: {
+      // Setting deny replaces Vite's defaults. Keep them alongside our local credential patterns.
+      deny: [
+        '.env',
+        '.env.*',
+        '*.{crt,pem,key,p12,pfx,cer,der}',
+        '.npmrc',
+        '.yarnrc.yml',
+        '**/.git/**',
+        '.dev.vars',
+        '.dev.vars.*',
+        '.envrc.*',
+      ],
+    },
+  },
   plugins:
     lazyPlugins(async () => {
       const [

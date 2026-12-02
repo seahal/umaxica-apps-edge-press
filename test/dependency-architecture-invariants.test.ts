@@ -69,7 +69,7 @@ function cruise(): CruiseOutput {
   }
 
   // The binary directly, NOT `pnpm exec`: pnpm writes its own notices (a
-  // devEngines runtime mismatch, for one) to STDOUT, which prefixes the report
+  // version-mismatch warning, for one) to STDOUT, which prefixes the report
   // with a line no JSON parser accepts and fails this suite for a reason that
   // has nothing to do with the dependency graph.
   const stdout = execFileSync(

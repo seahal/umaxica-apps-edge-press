@@ -1,5 +1,7 @@
 # Plan 006: A development transport over the Workers VPC binding
 
+> **2026-11-16:** Edge no longer has a development container or Podman Compose setup ([ADR 028](028-remove-development-container-and-compose.md)). Statements below about `compose.yaml`, `core`, `scripts/dev-start` or Podman networks are history.
+
 ## Status: Implemented and verified end to end
 
 > Scope after the split: Press retains the VPC binding across its twelve public
@@ -14,7 +16,7 @@
 >
 > |             | Recorded here                                              | Since 2026-09-05                                                              |
 > | :---------- | :--------------------------------------------------------- | :---------------------------------------------------------------------------- |
-> | VPC Service | `019f5fe0-…` `umaxica-apps-edge-cf-workers-vpc`            | `01a06fd0-89b7-7613-9e1d-f7d07c693273` `umaxica-dev-rails-api`                |
+> | VPC Service | `019f5fe0-…` `umaxica-apps-edge-cf-workers-vpc`            | `01a1e6a4-4937-7c30-a781-69757459c006` `umaxica-dev-rails-api`                |
 > | Tunnel      | `1d501e9a-…` (`Auth`, shared with the published hostnames) | `03a4a67c-2aca-4f2c-9aeb-d1666f18bc87` (`umaxica-dev-workers-vpc`, dedicated) |
 > | Target host | `core.app.localhost` HTTP:3000                             | `core-workers-vpc.internal` HTTP:3000                                         |
 >

@@ -34,7 +34,6 @@
     "check:static": "pnpm run format:check && pnpm run lint:check && pnpm run check:generated && pnpm run typecheck && pnpm run knip && pnpm run check:workers && pnpm run check:architecture && pnpm run check:deps && pnpm run check:spelling",
     "lint:check": "pnpm -r run lint:check && vp lint --config .oxlintrc.json --type-aware tools test vite.config.ts",
     "check:local": "scripts/check-local",
-    "check:rails": "scripts/check-rails",
     "check:tunnel": "scripts/check-tunnel"
   },
   "devDependencies": {
@@ -52,22 +51,10 @@
     "vitest": "catalog:",
     "wrangler": "catalog:"
   },
-  "devEngines": {
-    "packageManager": {
-      "name": "pnpm",
-      "version": "12.18.0",
-      "onFail": "download"
-    },
-    "runtime": {
-      "name": "node",
-      "version": "26.13.1",
-      "onFail": "warn"
-    }
-  },
   "engines": {
     "node": "26.13.1"
   },
-  "packageManager": "pnpm@12.18.0",
+  "packageManager": "pnpm@12.21.0",
   "intent": {
     "skills": [
       "*"

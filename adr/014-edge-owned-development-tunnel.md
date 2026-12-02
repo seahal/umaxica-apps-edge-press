@@ -1,5 +1,7 @@
 # ADR 014: Edge owns its development Tunnel
 
+> **2026-11-16:** Edge no longer has a development container or Podman Compose setup ([ADR 028](028-remove-development-container-and-compose.md)). Statements below about `compose.yaml`, `core`, `scripts/dev-start` or Podman networks are history.
+
 > Scope after the split: this copy covers the Press development tunnel. Apex
 > host material moved to `umaxica-apps-edge-zenith`; Core host material moved
 > to `umaxica-apps-edge-sphere`.

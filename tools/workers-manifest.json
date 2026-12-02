@@ -1,8 +1,8 @@
 {
   "$comment": "The twelve Press Workers are standalone TanStack Start applications. All use the Workers VPC binding for server-side Rails reads; unit configs remain the source of Worker names, routes, and environment values.",
   "vpcBinding": "UMAXICA_APPS_EDGE_CF_WORKERS_VPC",
-  "vpcDevelopmentServiceId": "01a06fd0-89b7-7613-9e1d-f7d07c693273",
-  "vpcProductionServiceId": "01a06fd0-89b7-7613-9e1d-f7d07c693273",
+  "vpcDevelopmentServiceId": "01a1e6a4-4937-7c30-a781-69757459c006",
+  "vpcProductionServiceId": "01a1e6a4-4937-7c30-a781-69757459c006",
   "railsBackedVpcVite": [
     "app/docs",
     "app/help",
