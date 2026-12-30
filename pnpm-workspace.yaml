@@ -142,7 +142,7 @@ catalog:
   # The package alias lets every unit use Vite+'s Vite-compatible core while
   # keeping its manifest's standard `vite` dependency name.
   vite: npm:@voidzero-dev/vite-plus-core@1.6.0
-  vite-plus: 1.6.0
+  vite-plus: 1.12.0
   # Exact, and equal to '@vitest/coverage-v8' above — see the note there.
   vitest: 5.1.0
   # Floor set by `@cloudflare/vite-plugin`'s peer range (^4.127.0), not chosen
